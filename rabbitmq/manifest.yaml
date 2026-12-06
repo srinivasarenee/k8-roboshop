@@ -1,5 +1,5 @@
-kind: ConfigMap
 apiVersion: v1
+kind: ConfigMap
 metadata:
   name: rabbitmq
   namespace: roboshop
@@ -16,6 +16,7 @@ kind: Deployment
 metadata:
   name: rabbitmq
   namespace: roboshop
+  # these labels are replicaset labels
   labels:
     project: roboshop
     tier: db
@@ -23,10 +24,12 @@ metadata:
 spec:
   replicas: 1
   selector:
+    # using these labels replica set selects the pod
     matchLabels:
       project: roboshop
       tier: db
       component: rabbitmq
+  # This is pod definition, pod is subset of replicaset
   template:
     metadata:
       labels:
@@ -39,7 +42,7 @@ spec:
         image: rabbitmq:3
         envFrom:
         - configMapRef:
-            name: rabmmitmq
+            name: rabbitmq
 ---
 apiVersion: v1
 kind: Service
@@ -52,12 +55,11 @@ metadata:
     component: rabbitmq
 spec:
   selector:
+    # labels are used as selectors
     project: roboshop
     tier: db
     component: rabbitmq
-  type: ClusterIP
-
   ports:
   - protocol: TCP
-    port: 5672
-    targetPort: 5672
+    port: 5672 # servie port
+    targetPort: 5672 # container port
