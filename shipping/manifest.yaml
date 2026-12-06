@@ -39,7 +39,7 @@ spec:
     spec:
       containers:
       - name: shipping
-        image: srinivasbalam/shipping:1.0.1
+        image: srinivasbalam/shipping:1.0.0
         imagePullPolicy: Always # safe to pull everytime, there may be images with same version rebuilt and pushed
         resources:
           requests:

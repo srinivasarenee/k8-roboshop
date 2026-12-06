@@ -36,7 +36,7 @@ spec:
     spec:
       containers:
       - name: catalogue
-        image: srinivasbalam/catalogue:1.0.1
+        image: srinivasbalam/catalogue:1.0.0
         imagePullPolicy: Always
         resources:
           requests:
