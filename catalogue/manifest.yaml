@@ -48,7 +48,7 @@ spec:
         readinessProbe:
           tcpSocket:
             port: 8080
-          failueThreshold: 2
+          failureThreshold: 2
           periodSeconds: 10
           initialDelaySeconds: 15
         linevnessProbe:
