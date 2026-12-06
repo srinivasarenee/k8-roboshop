@@ -51,7 +51,7 @@ spec:
           failureThreshold: 2
           periodSeconds: 10
           initialDelaySeconds: 15
-        linevnessProbe:
+        livenessProbe:
           httpGet:
             path: /health
             port: 8080
